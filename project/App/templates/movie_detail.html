@@ -1,0 +1,50 @@
+{% extends 'navbar.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/movie_detail.css' %}">
+
+<div class="movie-detail">
+    
+    <div class="movie-image">
+        <img src="{{ movies.Image }}" alt="{{ movies.Name }}">
+    </div>
+
+    <div class="movie-info">
+        <h1>{{ movies.Name }}</h1>
+
+        <div class="movie-meta">
+            <span>⭐ 8.9/10</span>
+            <span>2D</span>
+            <span>Hindi</span>
+            <span>2h 35m</span>
+            <span>UA16+</span>
+        </div>
+
+        <div class="movie-tags">
+            <span>Action</span>
+            <span>Drama</span>
+            <span>Adventure</span>
+        </div>
+
+        <p>{{ movies.Description }}</p>
+
+        <h2 class="price">₹{{ movies.Price }}</h2>
+
+        <div class="buttons">
+            {% if user.is_authenticated %}
+                <a href="{% url 'book_movies' id=movies.id %}">
+                    <button class="btn book-btn">Book Tickets</button>
+                </a>
+            {% else %}
+            <a href="{% url 'login' %}">Login to book</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="about-movie-section">
+    <h2>About the movie</h2>
+    <p>{{ movies.Description }}</p>
+</div>
+{% endblock %}

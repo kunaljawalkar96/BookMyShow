@@ -1,0 +1,55 @@
+{% extends 'navbar.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book My Show Register</title>
+  <link rel="stylesheet" href="{% static 'css/register.css'  %}">
+
+
+</head>
+<body >
+  
+<div id="register-page">
+  <div class="register-box">
+    <div id="register-logo">book my show</div>
+    <div class="register-title">Create Your Account</div>
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="register-group">
+        <label class="register-label" for="" >Full Name</label>
+        <input class="register-input" type="text" id="name" name="name" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="register-group">
+        <label class="register-label" for="" >Email</label>
+        <input class="register-input" type="email" id="email" name="email"  placeholder="Enter your email" required>
+      </div>
+
+      <div class="register-group">
+        <label class="register-label" for="">Phone Number</label>
+        <input class="register-input" type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+      </div>
+
+      <div class="register-group">
+        <label class="register-label" for="">Password</label>
+        <input class="register-input" type="password" id="password" name="password" placeholder="Create password" required>
+      </div>
+
+
+      <button id="register-btn" type="submit">Register</button>
+       
+    </form>
+
+    <div class="register-text">
+      Already have an account? <a class="register-link" href="{% url 'login' %}">Login</a> & <a class="register-link" href="{% url 'home' %}">Home</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+</body>
+</html>

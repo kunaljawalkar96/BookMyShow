@@ -1,0 +1,61 @@
+{% extends 'navbar.html' %}
+
+{% block content %}
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/cart.css' %}">
+</head>
+<body>
+    <div class="cart-container">
+
+    <h1>Your Bookings</h1>
+
+    {% for item in movies_cart %}
+
+    <div class="cart-item">
+
+        <img src="{{ item.movies.Image }}">
+
+        <div>
+
+            <h2>{{ item.movies.Name }}</h2>
+
+           
+
+            <p>
+                Movie price:
+                ₹{{ item.movies.Price|floatformat:2 }}
+            </p>
+
+            <a href="{% url 'remove_booking' item.id %}"
+               class="remove-btn">
+
+                Remove
+
+            </a>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+    <div class="total-box">
+        <button type="submit" id="payBtn">Pay Now</button>
+
+        <h2>Grand Total: ₹{{ total }}</h2>
+
+    </div> 
+  
+</div>
+
+    
+</body>
+</html>
+{% endblock %}

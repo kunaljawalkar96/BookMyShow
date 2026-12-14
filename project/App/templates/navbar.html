@@ -1,0 +1,83 @@
+
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/navbar.css' %}">
+    <script src="https://kit.fontawesome.com/611ba8f3f9.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div id="mainNav">
+        <div id="DivImg">
+            <div id="logo">
+                <a href="{% url 'home' %}">                
+                <img id="logoImg" src="https://png.pngitem.com/pimgs/s/578-5784441_bookmyshow-nextbigbrand-transparent-book-my-show-logo-hd.png" alt="">
+</a>                
+            </div>
+
+        </div>
+        <div id="DivSearch">
+            <form class="from" action="{% url 'home' %}" method="get">
+                <div id="SB">
+                    <i id="MG" class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" name="search" id="searchbar" value="{{ request.GET.search }}"  placeholder="Search for Movies,Events,Plans,Sports and Activites">
+            </form>
+            </div>
+
+        </div>
+        <div id="DivLoco">
+            <a id="location" href="#">Nagpur</a>
+
+
+           <a href="{% url 'login' %}">
+             <button id="login">Sign in</button>
+           </a>
+
+           <a href="{% url 'logout' %}">
+             <button id="login">Logout</button>
+           </a>
+
+
+
+
+            <i id="bars" class="fa-solid fa-bars"></i>
+
+        </div>
+
+        
+        
+    </div>
+    <div id="HomeNav">
+       
+            
+        <div id="RigthLinks">
+            <div id="RightInnerLinks">  
+           
+            <a href="{% url 'home' %}">Home</a>
+            <a href="">Movies</a>
+            <a href="">Plays</a>
+            <a href="">Sports</a>
+            <a href="">TATA IPL 2026</a>
+            </div>
+
+        </div>
+        <div id="LeftLinks">
+            <div id="LeftInnerLinks">
+                <a href="">ListYourShow</a>
+                <a href="">Cprporate</a>
+                <a href="">Offers</a>
+                <a href="">Gift Cards</a>
+            </div>
+        </div>
+
+
+    </div>
+    {% block content %}
+    {% endblock %}
+    
+</body>
+</html>

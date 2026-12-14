@@ -1,0 +1,55 @@
+{% extends 'navbar.html' %}
+{% block content %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book My Show Login</title>
+  <link rel="stylesheet" href="{% static 'css/login.css' %}">
+  
+</head>
+<body >
+  
+<div id="page">
+  <div class="login-box">
+    <!-- <div id="logo">book my show</div> -->
+    <div class="tagline">Login to book your favorite movie tickets</div>
+    <div>
+       {% if messages %}
+         {% for message in messages %}
+            <div style="color: red;">
+                {{ message }}
+            </div>
+         {% endfor %}
+        {% endif %}
+
+    </div>
+
+    <form method='POST'>
+      {% csrf_token %}
+      <div class="input-group">
+        <label class="label" for="email">Email</label>
+        <input class="input-field" type="email" id="email" name="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="input-group">
+        <label class="label" for="password">Password</label>
+        <input class="input-field" type="password" id="password" name="password" placeholder="Enter your password" required>
+      </div>
+
+      <button id="login-btn" type="submit">Login</button>
+    </form>
+
+    <div class="extra-links">
+      <p><a href="{% url 'register' %}">Rgister here</a></p>
+      
+    </div>
+  </div>
+  </div>
+
+</body>
+
+</html>
+{% endblock %}
